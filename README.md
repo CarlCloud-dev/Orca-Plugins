@@ -4,8 +4,9 @@
 
 | Orca 版本 | 目录 | 用途 |
 | --- | --- | --- |
-| **1.4.305** | [Claudette](Claudette/) | Windows 原生 Claude 入口、用量查询、安装和恢复脚本 |
-| 1.4.304 | [历史适配](https://github.com/CarlCloud-dev/Orca-Plugins/tree/7241f0f65c48b7a89cb048d0906b21d96fe3e63c/Claudette) | 上一版原生适配和恢复脚本 |
+| **1.4.309** | [Claudette](Claudette/) | Windows 原生 Claude 入口、用量查询、安装和恢复脚本 |
+| 1.4.305 | [历史适配](https://github.com/CarlCloud-dev/Orca-Plugins/tree/7e7121dc01eada6f3b40df87d548b0c14b37a27c/Claudette) | 原生适配和恢复脚本 |
+| 1.4.304 | [历史适配](https://github.com/CarlCloud-dev/Orca-Plugins/tree/7241f0f65c48b7a89cb048d0906b21d96fe3e63c/Claudette) | 原生适配和恢复脚本 |
 | 1.4.301 | [历史适配](archive/1.4.301/) | 旧版原生用量补丁，供维护旧环境时查阅 |
 
 ## 使用前

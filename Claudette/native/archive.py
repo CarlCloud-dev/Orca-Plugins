@@ -7,10 +7,10 @@ import subprocess
 from pathlib import Path
 
 
-VERSION = "1.4.305"
-ORIGINAL = "4d085ff7f424632da1f35242317f124dc967b28111cd63edc54b52a9d2f5ed82"
+VERSION = "1.4.309"
+ORIGINAL = "179269cc69d10cf992242b4577b94d06da0e5c86abc12609c941235bdc5f0f87"
 CHUNKS = "out/main/chunks/"
-BACKEND = CHUNKS + "packed-backend-DhZQ6kSw.js"
+BACKEND = CHUNKS + "packed-backend-BuEdMvgI.js"
 ASSETS = "out/renderer/assets/"
 NATIVE = Path(__file__).resolve().parent
 ADAPTER = "claudette-rate-limits.cjs"
@@ -25,7 +25,7 @@ FETCH_GUARDS = (
     "oe=D||!this.isClaudeOAuthUsageEnabled()",
     "let a=this.isClaudeOAuthUsageEnabled(),o=this.claudeFetchTarget",
     "this.rememberClaudeAuthSnapshot(c,s,o),!a||!this.isClaudeOAuthUsageEnabled()",
-    "uXr(this.state,e=>this.isProviderActiveForPolling(e),this.isClaudeOAuthUsageEnabled())",
+    "Mgi(this.state,e=>this.isProviderActiveForPolling(e),this.isClaudeOAuthUsageEnabled())",
     "e!==`claude`||this.isClaudeOAuthUsageEnabled()",
     "requestUsageReading(e,t={}){if(e===`claude`&&!this.isClaudeOAuthUsageEnabled())",
 )
@@ -33,17 +33,17 @@ FETCH_GUARDS = (
 # The native provider ID and account actions stay under Claude. Label only
 # readings supplied by this adapter, after the React compiler's provider cache.
 RENDERER = {
-    "StatusBar-CbIfoM37.js": [
+    "StatusBar-SQj83sH2.js": [
         ("t[16]=u);let _=u,v;", 't[16]=u);let _=n.usageMetadata?.claudette?"Claudette":u,v;'),
     ],
-    "provider-usage-panel-C9bVOvcP.js": [
-        ("t[6]=O);let k=O;", 't[6]=O);let k=n.usageMetadata?.claudette?"Claudette":O;'),
+    "provider-usage-panel-Cud2b_BF.js": [
+        ("t[6]=D);let O=D;", 't[6]=D);let O=n.usageMetadata?.claudette?"Claudette":D;'),
+        ("function St(e,t,n,r){let i=T(e.provider);",
+         'function St(e,t,n,r){let i=e.usageMetadata?.claudette?"Claudette":T(e.provider);'),
     ],
-    "ClaudeSwitcherMenu-fbN1zW0L.js": [
-        ("function xt(e,t,n,r){let i=me(e.provider);",
-         'function xt(e,t,n,r){let i=e.usageMetadata?.claudette?"Claudette":me(e.provider);'),
-        ("providerName:me(r.provider),isRefreshing:",
-         'providerName:r.usageMetadata?.claudette?"Claudette":me(r.provider),isRefreshing:'),
+    "ClaudeSwitcherMenu-B0eRXxL6.js": [
+        ("providerName:xe(r.provider),isRefreshing:",
+         'providerName:r.usageMetadata?.claudette?"Claudette":xe(r.provider),isRefreshing:'),
     ],
 }
 
@@ -116,10 +116,10 @@ def patch_backend(text):
     ))
     text = replace_once(text, "r.setClaudeAuthPreparationResolver(e=>c.prepareForRateLimitFetch(e))",
                         f'require("./{ADAPTER}").bind(r,e,c)')
-    text = replace_once(text, "async function A_i(e){let t=e?.authPreparation?.usageError;", (
-        'async function A_i(e){if(e?.authPreparation?.claudetteExecutable)'
+    text = replace_once(text, "async function vNi(e){let t=e?.authPreparation?.usageError;", (
+        'async function vNi(e){if(e?.authPreparation?.claudetteExecutable)'
         f'return require("./{ADAPTER}").fetchLimits(e,'
-        '{window:fP,extra:Wgi,error:aP,aborted:iP});'
+        '{window:jF,extra:EMi,error:SF,aborted:xF});'
         'let t=e?.authPreparation?.usageError;'
     ))
     return replace_once(text, "authProvenance:r.provenance,...b?{readingAccount:b}", (
